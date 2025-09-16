@@ -1,5 +1,6 @@
-import { WorkingPlinko } from '@/components/game/WorkingPlinko';
+import { redirect } from 'next/navigation';
 
 export default function Home() {
-  return <WorkingPlinko />;
+  // Redirect to games page
+  redirect('/games');
 }
