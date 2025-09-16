@@ -276,7 +276,7 @@ export class PlinkoEngine {
     console.log('🔧 Reel setup complete');
 
     // Build rarity pools for bin-based prize selection
-    const all = this.getRawVault();
+    const all = this.getRawLineup();
     this.poolsByRarity = { common: [], uncommon: [], rare: [], epic: [], legendary: [], mythic: [], exotic: [] };
     for (const p of all) this.poolsByRarity[p.rarity].push(p);
     console.log('🔧 Rarity pools built for bin-based selection');
@@ -688,7 +688,7 @@ export class PlinkoEngine {
     this.ctx.stroke();
     this.ctx.shadowBlur = 0;
 
-    // Add shimmer effect for rare+ prizes (like vault cards)
+    // Add shimmer effect for rare+ prizes (like lineup cards)
     if ((prize.rarity === 'rare' || prize.rarity === 'epic' || prize.rarity === 'legendary' || prize.rarity === 'mythic' || prize.rarity === 'exotic') && this.gamePhase !== 'showing_result') {
       const shimmerX = ((performance.now() / 1500) % 2) - 1; // -1 to 1 over 1.5s
       const shimmerPos = cx + (shimmerX * cw);
@@ -1130,7 +1130,7 @@ export class PlinkoEngine {
       color: actual.color,
       position: { x: binCenterX, width: binWidth },
       probability: actual.probability,
-      description: `Authentic ${actual.name} from the vault`,
+      description: `Authentic ${actual.name} from the lineup`,
       image: actual.imageUrl,
       rarity: actual.rarity,
     };
@@ -1170,7 +1170,7 @@ export class PlinkoEngine {
 
   /** EXCITING slot machine reel with guaranteed rare sightings */
   private buildInterleavedReel(): Prize[] {
-      const all = this.getRawVault();
+      const all = this.getRawLineup();
     console.log(`🎰 Building EXCITING reel from ${all.length} prizes`);
       
       if (all.length === 0) {
@@ -1216,8 +1216,8 @@ export class PlinkoEngine {
     return out;
   }
 
-  /** Pull the same catalog the vault uses so visuals and outcomes stay consistent */
-  private getRawVault(): Prize[] {
+  /** Pull the same catalog the lineup uses so visuals and outcomes stay consistent */
+  private getRawLineup(): Prize[] {
     const allPrizes = getAllPrizes();
     return allPrizes.map(p => ({
       name: p.name,

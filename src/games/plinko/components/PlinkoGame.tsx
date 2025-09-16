@@ -269,12 +269,12 @@ export function PlinkoGame() {
 
       </main>
 
-      {/* Treasure Vault - Full Screen */}
+      {/* Lineup - Full Screen */
       <section className="w-full bg-slate-900/20 mt-4 sm:mt-8 lg:mt-12 py-6 sm:py-8 lg:py-12">
         <div className="w-full max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
             <div className="text-center mb-4 sm:mb-6">
               <h3 className="text-xl sm:text-2xl lg:text-4xl font-bold bg-gradient-to-r from-green-400 via-emerald-500 to-yellow-400 bg-clip-text text-transparent mb-1 sm:mb-2">
-                TREASURE VAULT
+                LINEUP
               </h3>
               <p className="text-slate-400 text-xs sm:text-sm lg:text-base">Authentic Nike Jordan Collection</p>
             </div>
@@ -474,10 +474,10 @@ export function PlinkoGame() {
                 ))}
             </div>
           </div>
+          </div>
         </div>
       </section>
 
-      {/* Prize Detail Sidebar */}
       <PrizeSidebar
         prize={selectedPrize}
         isOpen={showModal}
